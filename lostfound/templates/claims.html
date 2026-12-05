@@ -1,1 +1,36 @@
-<!--Employee page to review pending claims, resolve them -->
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Review Claims</h1>
+  <p>Review pending claims and approve or deny each request.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Claimant</th>
+        <th>Date submitted</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for claim in claims %}
+        <tr>
+          <td>{{ claim['item_name'] }}</td>
+          <td>{{ claim['claimant_name'] }}</td>
+          <td>{{ claim['submitted_at'] }}</td>
+          <td>{{ claim['status'] }}</td>
+          <td>
+            <button type="button">Approve</button>
+            <button type="button">Deny</button>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5">No pending claims.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
