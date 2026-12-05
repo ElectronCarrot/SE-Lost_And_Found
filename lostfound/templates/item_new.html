@@ -1,1 +1,30 @@
-<!--Page for employees to register new items -->
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Register found item</h1>
+{% set fields = values | default({}) %}
+<form method="post" action="{{ url_for('item_new') }}">
+  <p>
+    <label for="name">Item name</label><br>
+    <input type="text" id="name" name="name" value="{{ fields.get('name', '') }}" required>
+  </p>
+  <p>
+    <label for="category">Category</label><br>
+    <input type="text" id="category" name="category" value="{{ fields.get('category', '') }}" required>
+  </p>
+  <p>
+    <label for="description">Description</label><br>
+    <textarea id="description" name="description" rows="4" required>{{ fields.get('description', '') }}</textarea>
+  </p>
+  <p>
+    <label for="found_location">Where it was found</label><br>
+    <input type="text" id="found_location" name="found_location" value="{{ fields.get('found_location', '') }}" required>
+  </p>
+  <p>
+    <label for="found_date">Date found</label><br>
+    <input type="date" id="found_date" name="found_date" value="{{ fields.get('found_date', '') }}" required>
+  </p>
+  <button type="submit">Register item</button>
+  <a href="{{ url_for('items') }}">Cancel</a>
+</form>
+{% endblock %}
