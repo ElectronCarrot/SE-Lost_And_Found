@@ -15,16 +15,22 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>Black backpack</td>
-        <td>Alex Kim</td>
-        <td>December 5, 2026</td>
-        <td>Pending</td>
-        <td>
-          <button type="button">Approve</button>
-          <button type="button">Deny</button>
-        </td>
-      </tr>
+      {% for claim in claims %}
+        <tr>
+          <td>{{ claim['item_name'] }}</td>
+          <td>{{ claim['claimant_name'] }}</td>
+          <td>{{ claim['submitted_at'] }}</td>
+          <td>{{ claim['status'] }}</td>
+          <td>
+            <button type="button">Approve</button>
+            <button type="button">Deny</button>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="5">No pending claims.</td>
+        </tr>
+      {% endfor %}
     </tbody>
   </table>
 {% endblock %}
