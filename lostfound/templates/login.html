@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{%block content%}
+{% block content %}
 <h1>Login</h1>
 
 <form method="POST">
@@ -9,9 +9,9 @@
     </p>
     <p>
         <label for="password">Password</label>
-        <input type="text" id="password" name="password" required>
+        <input type="password" id="password" name="password" required>
     </p>
 
     <button type="submit">Log In</button>
 </form>
-{%endcontent%}
+{% endblock %}
