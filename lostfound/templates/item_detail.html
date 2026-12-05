@@ -1,1 +1,21 @@
-<!--public details of one found item + a claim button -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ item['name'] }}</h1>
+
+<p><strong>Category:</strong> {{ item['category'] }}
+
+<p><strong>Description:</strong> {{ item['description'] }}</p>
+
+<p><strong>Date Found:</strong> {{ item['found'] }}</p>
+
+{% if item['image'] %}
+    <img src="{{ item['image'] }}" alt="Image of {{ item['name'] }}" width="300">
+{% else %}
+    <p>No image available for this item.</p>
+{% endif %}
+
+<a href="{{ url_for('items') }}">Return to Items</a>
+
+{% endblock %}
