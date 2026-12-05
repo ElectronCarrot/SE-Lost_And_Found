@@ -4,18 +4,39 @@
 <h1>Search found items</h1>
 <form method="get">
   <p>
+    <!--Keyword search -->
     <label>Keyword <input name="keyword" value="{{ filters.keyword }}"></label>
+    <!--Category selection dropdown-->
     <label>Category
       <select name="category">
         <option value="">Any</option>
         {% for c in categories %}<option {% if c == filters.category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
     </label>
   </p>
+  <!--date range filters -->
   <p>
     <label>Found from <input type="date" name="date_from" value="{{ filters.date_from }}"></label>
     <label>to <input type="date" name="date_to" value="{{ filters.date_to }}"></label>
   </p>
+  <button>Search</button>
+</form>
 
-
-
-{% end block %}
+<!--Display results of search -->
+<h2>Results</h2>
+{% if items %}
+<table> 
+  <tr><th>Category</th><th>Description</th><th>Found</th><th>Where</th><th></th></tr>
+  {% for i in items %}
+  <tr>
+    <td>{{ i['category'] }}</td>
+    <td>{{ i['description'] }}</td>
+    <td>{{ i['date_found'] }}</td>
+    <td><a href="{{ url_for('item_detail', item_id=i['id']) }}">Details</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %} <!--Display when no matches -->
+<p>No matching items were found.</p>
+{% endif %}
+{% endblock %}
