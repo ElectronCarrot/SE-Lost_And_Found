@@ -1,1 +1,35 @@
+<!doctype html>
 <!--this page layout is shared by every other page, should have stuff they are all meant to have, like a navigation bar -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UTD Lost and Found</title>
+    <style>
+      body { font-family: sans-serif; max-width: 52rem; margin: 1rem auto; padding: 0 1rem; line-height: 1.4; }
+      nav { display: flex; gap: 1rem; border-bottom: 1px solid #888; padding-bottom: .5rem; margin-bottom: 1rem; }
+      nav .right { margin-left: auto; }
+      .flash { background: #fff3cd; color: #000; border: 1px solid #c9a400; padding: .5rem; margin-bottom: 1rem; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #888; padding: .35rem; text-align: left; }
+      label { display: inline-block; margin-right: .5rem; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>UTD Lost and Found</strong>
+      {% if user %}
+        <a href="{{ url_for('items') }}">Search items</a>
+        {% if user['role'] == 'EMPLOYEE' %}
+          <a href="{{ url_for('claims') }}">Review claims</a>
+          <a href="{{ url_for('item_new') }}">Register item</a>
+        {% else %}
+          <a href="{{ url_for('report_new') }}">Report lost item</a>
+        {% endif %}
+        <span class="right">{{ user['name'] }} ({{ user['role'] }}) <a href="{{ url_for('logout') }}">Log out</a></span>
+      {% endif %}
+    </nav>
+    {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </body>
+</html>
