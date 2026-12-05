@@ -1,1 +1,12 @@
-<!--This page is shown to users who try to open a page they shouldnt be able to -->
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Access Denied</h1>
+
+<p>You do not have permission to access this page.</p>
+
+<a href="{{ url_for('items') }}">Return to Items Page</a>
+
+{% endblock %}
