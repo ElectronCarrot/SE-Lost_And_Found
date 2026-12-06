@@ -2,10 +2,12 @@
 # Author: Muneer Bradost
 
 from datetime import date
-from flask import Blueprint, render_template, request, session, redirect, flash
+from secrets import compare_digest, token_urlsafe
+from flask import Blueprint, render_template, request, session, redirect, flash, url_for
 import sqlite3
 
 reports_bp = Blueprint("reports", __name__)
+CSRF_SESSION_KEY = "report_csrf_token"
 
 
 def create_report(conn, net_id, item_name, category,
@@ -27,6 +29,8 @@ def create_report(conn, net_id, item_name, category,
     # Validate the date
     try:
         lost_date = date.fromisoformat(date_lost)
+        if lost_date.isoformat() != date_lost:
+            raise ValueError
     except ValueError:
         raise ValueError("Invalid date format.")
 
@@ -56,15 +60,33 @@ def create_report(conn, net_id, item_name, category,
     except Exception:
         conn.rollback()
         raise
+
+
 @reports_bp.route("/report-lost-item", methods=["GET", "POST"])
 def report_lost_item():
     net_id = session.get("net_id")
 
     if not net_id:
-        return redirect("/login")
+        return redirect(url_for("auth.login"))
 
     if request.method == "GET":
-        return render_template("report_new.html")
+        session[CSRF_SESSION_KEY] = token_urlsafe(32)
+        return render_template(
+            "report_new.html",
+            csrf_token=session[CSRF_SESSION_KEY]
+        )
+
+    submitted_token = request.form.get("csrf_token", "")
+    session_token = session.get(CSRF_SESSION_KEY, "")
+
+    if not submitted_token or not session_token or not compare_digest(
+        submitted_token, session_token
+    ):
+        flash("Invalid form submission. Please try again.")
+        return render_template(
+            "report_new.html",
+            csrf_token=session_token
+        ), 400
 
     from db import get_db_connection
 
@@ -81,15 +103,21 @@ def report_lost_item():
         )
 
         flash("Lost item report submitted successfully.")
-        return redirect("/report-lost-item")
+        return redirect(url_for("reports.report_lost_item"))
 
     except ValueError as error:
         flash(str(error))
-        return render_template("report_new.html"), 400
+        return render_template(
+            "report_new.html",
+            csrf_token=session_token
+        ), 400
 
     except sqlite3.Error:
         flash("Unable to save the report.")
-        return render_template("report_new.html"), 500
+        return render_template(
+            "report_new.html",
+            csrf_token=session_token
+        ), 500
 
     finally:
         conn.close()
