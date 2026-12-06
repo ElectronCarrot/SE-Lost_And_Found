@@ -1,1 +1,1 @@
-# This file should contain things instructions for things necessary to run the app, like Python libraries
+Flask>=3.1,<4

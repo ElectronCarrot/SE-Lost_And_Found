@@ -1,11 +1,19 @@
 # user interface layer: web pages, mock login, role checks
 # run this to start site
 
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+import os
 import sqlite3
+from secrets import token_hex
 
-app = Flask(_name_)
-app.secret_key = "replace-this-with-a-secret-key"
+from flask import Flask, redirect, render_template, session, url_for
+
+if __package__:
+    from .routes.item_registration import register_item
+else:
+    from routes.item_registration import register_item
+
+app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY") or token_hex(32)
 
 # Database connection
 def get_db_connection():
@@ -31,6 +39,7 @@ def login():
 # Logout
 @app.route("/logout")
 def logout():
+    session.clear()
     return redirect(url_for("login"))
 
 
@@ -43,7 +52,7 @@ def report():
 # Register Found Item (Employees)
 @app.route("/items/new", methods=["GET", "POST"])
 def item_new():
-    return render_template("item_new.html")
+    return register_item(get_db_connection)
 
 
 # View Item Details
