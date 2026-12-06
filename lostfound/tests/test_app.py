@@ -6,7 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from lostfound.app import app
+from flask import Blueprint, Flask
+
+from lostfound.routes.item_registration import item_registration_bp
 
 
 class TestItemRegistration(unittest.TestCase):
@@ -22,9 +24,20 @@ class TestItemRegistration(unittest.TestCase):
                 [("staff1", "demo", "Staff", "EMPLOYEE"),
                  ("student1", "demo", "Student", "STUDENT")],
             )
-        connection = patch("lostfound.app.get_db_connection", side_effect=self.connect)
+        connection = patch(
+            "lostfound.routes.item_registration.db.get_db_connection",
+            side_effect=self.connect,
+            create=True,
+        )
         connection.start()
         self.addCleanup(connection.stop)
+        templates = Path(__file__).resolve().parents[1] / "templates"
+        app = Flask(__name__, template_folder=str(templates))
+        app.config.update(TESTING=True, SECRET_KEY="test")
+        auth = Blueprint("auth", __name__)
+        auth.add_url_rule("/login", "login", lambda: "Login")
+        app.register_blueprint(auth)
+        app.register_blueprint(item_registration_bp)
         self.client = app.test_client()
 
     def connect(self):

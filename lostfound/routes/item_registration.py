@@ -2,25 +2,34 @@ from contextlib import closing
 from datetime import date
 from secrets import compare_digest, token_urlsafe
 
-from flask import abort, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, session, url_for
+
+if __package__ == "lostfound.routes":
+    from .. import db
+else:
+    import db
+
+
+item_registration_bp = Blueprint("item_registration", __name__)
 
 
 CSRF_KEY = "item_registration_csrf"
 FIELDS = ("name", "category", "description", "found_location", "found_date")
 
 
-def register_item(get_db_connection):
+@item_registration_bp.route("/items/new", methods=["GET", "POST"])
+def item_new():
     net_id = session.get("net_id")
     if not net_id:
-        return redirect(url_for("login"))
+        return redirect(url_for("auth.login"))
 
-    with closing(get_db_connection()) as db:
-        user = db.execute(
+    with closing(db.get_db_connection()) as connection:
+        user = connection.execute(
             "SELECT net_id, name, role FROM Users WHERE net_id = ?", (net_id,)
         ).fetchone()
         if user is None:
             session.clear()
-            return redirect(url_for("login"))
+            return redirect(url_for("auth.login"))
         if user["role"] != "EMPLOYEE":
             return render_template("denied.html"), 403
 
@@ -42,8 +51,8 @@ def register_item(get_db_connection):
                 "item_new.html", user=user, values=values, csrf_token=token
             ), 400
 
-        with db:
-            db.execute(
+        with connection:
+            connection.execute(
                 "INSERT INTO Items "
                 "(name, category, description, found_location, date_found, registered_by) "
                 "VALUES (?, ?, ?, ?, ?, ?)",
@@ -51,7 +60,7 @@ def register_item(get_db_connection):
             )
 
     flash("Found item registered.")
-    return redirect(url_for("item_new"))
+    return redirect(url_for(".item_new"))
 
 
 def validate(values):
