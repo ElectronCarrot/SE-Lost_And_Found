@@ -6,6 +6,7 @@ auth = Blueprint("auth", __name__)
 
 @auth.route("/login", methods=["GET", "POST"])
 def login():
+    session.clear()
     if request.method == "POST":
         net_id = request.form["netId"].strip()
         password = request.form["password"]
