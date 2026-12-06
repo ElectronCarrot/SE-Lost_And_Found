@@ -19,7 +19,7 @@
     <nav>
       <strong>UTD Lost and Found</strong>
       {% if user %}
-        <a href="{{ url_for('items') }}">Search items</a>
+        <a href="{{ url_for('items.items') }}">Search items</a>
         {% if user['role'] == 'EMPLOYEE' %}
           <a href="{{ url_for('claims') }}">Review claims</a>
           <a href="{{ url_for('item_new') }}">Register item</a>

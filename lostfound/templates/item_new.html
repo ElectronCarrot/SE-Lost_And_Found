@@ -25,6 +25,6 @@
     <input type="date" id="found_date" name="found_date" value="{{ fields.get('found_date', '') }}" required>
   </p>
   <button type="submit">Register item</button>
-  <a href="{{ url_for('items') }}">Cancel</a>
+  <a href="{{ url_for('items.items') }}">Cancel</a>
 </form>
 {% endblock %}

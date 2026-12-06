@@ -1,16 +1,23 @@
-<!--form for a student/faculty to submit a lost item report -->
-<!--name, item des -->
+<!-- Form for a student or faculty member to submit a lost item report -->
 {% extends "base.html" %}
 
 {% block content %}
 <h2>Report a Lost Item</h2>
 
-<form action="/report-lost-item" method="post">
-    <label for="name">Name:</label><br>
+<form action="{{ url_for('reports.report_lost_item') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label for="name">Item Name:</label><br>
     <input type="text" id="name" name="name" required><br><br>
 
+    <label for="category">Category:</label><br>
+    <input type="text" id="category" name="category" required><br><br>
+
     <label for="description">Item Description:</label><br>
-    <textarea id="description" name="description" rows="5" required></textarea><br><br>
+    <textarea id="description" name="description" rows="5"></textarea><br><br>
+
+    <label for="date_lost">Date Lost:</label><br>
+    <input type="date" id="date_lost" name="date_lost" required><br><br>
 
     <input type="submit" value="Submit Report">
 </form>
