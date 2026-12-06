@@ -2,6 +2,10 @@
 # Author: Muneer Bradost
 
 from datetime import date
+from flask import Blueprint, render_template, request, session, redirect, flash
+import sqlite3
+
+reports_bp = Blueprint("reports", __name__)
 
 
 def create_report(conn, net_id, item_name, category,
@@ -52,3 +56,40 @@ def create_report(conn, net_id, item_name, category,
     except Exception:
         conn.rollback()
         raise
+@reports_bp.route("/report-lost-item", methods=["GET", "POST"])
+def report_lost_item():
+    net_id = session.get("net_id")
+
+    if not net_id:
+        return redirect("/login")
+
+    if request.method == "GET":
+        return render_template("report_new.html")
+
+    from db import get_db_connection
+
+    conn = get_db_connection()
+
+    try:
+        create_report(
+            conn,
+            net_id,
+            request.form.get("name"),
+            request.form.get("category"),
+            request.form.get("description"),
+            request.form.get("date_lost")
+        )
+
+        flash("Lost item report submitted successfully.")
+        return redirect("/report-lost-item")
+
+    except ValueError as error:
+        flash(str(error))
+        return render_template("report_new.html"), 400
+
+    except sqlite3.Error:
+        flash("Unable to save the report.")
+        return render_template("report_new.html"), 500
+
+    finally:
+        conn.close()

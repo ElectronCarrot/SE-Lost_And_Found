@@ -19,8 +19,17 @@ test_past_date (lostfound.tests.test_reports.TestReports.test_past_date) ... ok
 test_unknown_user (lostfound.tests.test_reports.TestReports.test_unknown_user) ... ok
 test_valid_report (lostfound.tests.test_reports.TestReports.test_valid_report) ... ok
 test_whitespace_item_name (lostfound.tests.test_reports.TestReports.test_whitespace_item_name) ... ok
+test_01_unauthorized_get (lostfound.tests.test_report_routes.TestReportRoutes.test_01_unauthorized_get) ... ok
+test_02_unauthorized_post (lostfound.tests.test_report_routes.TestReportRoutes.test_02_unauthorized_post) ... ok
+test_03_authenticated_get (lostfound.tests.test_report_routes.TestReportRoutes.test_03_authenticated_get) ... ok
+test_04_valid_submission (lostfound.tests.test_report_routes.TestReportRoutes.test_04_valid_submission) ... ok
+test_05_empty_item_name (lostfound.tests.test_report_routes.TestReportRoutes.test_05_empty_item_name) ... ok
+test_06_missing_category (lostfound.tests.test_report_routes.TestReportRoutes.test_06_missing_category) ... ok
+test_07_missing_date (lostfound.tests.test_report_routes.TestReportRoutes.test_07_missing_date) ... ok
+test_08_invalid_date (lostfound.tests.test_report_routes.TestReportRoutes.test_08_invalid_date) ... ok
+test_09_future_date (lostfound.tests.test_report_routes.TestReportRoutes.test_09_future_date) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.017s
+Ran 30 tests in 0.316s
 
 OK
