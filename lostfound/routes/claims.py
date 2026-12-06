@@ -14,7 +14,7 @@ def employee_required(view):
     def wrapped_view(*args, **kwargs):
         if session.get("role") != "EMPLOYEE":
             flash("Employee access is required.")
-            return redirect(url_for("denied"))
+            return render_template("denied.html"), 403
         return view(*args, **kwargs)
 
     return wrapped_view
