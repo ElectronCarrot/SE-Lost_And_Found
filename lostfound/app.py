@@ -4,8 +4,11 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import sqlite3
 
-app = Flask(_name_)
+from routes.items import items_bp
+
+app = Flask(__name__)
 app.secret_key = "replace-this-with-a-secret-key"
+app.register_blueprint(items_bp)  # search page in routes/items.py
 
 # Database connection
 def get_db_connection():
@@ -13,13 +16,6 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
-
-
-# Home / Item Search
-@app.route("/")
-@app.route("/items")
-def items():
-    return render_template("items.html")
 
 
 # Login
