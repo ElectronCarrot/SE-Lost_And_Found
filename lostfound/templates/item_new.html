@@ -3,7 +3,8 @@
 {% block content %}
 <h1>Register found item</h1>
 {% set fields = values | default({}) %}
-<form method="post" action="{{ url_for('item_new') }}">
+<form method="post" action="{{ url_for('.item_new') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <p>
     <label for="name">Item name</label><br>
     <input type="text" id="name" name="name" value="{{ fields.get('name', '') }}" required>
@@ -25,6 +26,6 @@
     <input type="date" id="found_date" name="found_date" value="{{ fields.get('found_date', '') }}" required>
   </p>
   <button type="submit">Register item</button>
-  <a href="{{ url_for('items') }}">Cancel</a>
+  <a href="{{ request.script_root }}/items">Cancel</a>
 </form>
 {% endblock %}
