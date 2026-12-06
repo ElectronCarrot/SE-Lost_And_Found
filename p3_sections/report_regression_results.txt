@@ -29,8 +29,12 @@ test_07_missing_date (lostfound.tests.test_report_routes.TestReportRoutes.test_0
 test_08_invalid_date (lostfound.tests.test_report_routes.TestReportRoutes.test_08_invalid_date) ... ok
 test_09_future_date (lostfound.tests.test_report_routes.TestReportRoutes.test_09_future_date) ... ok
 test_10_database_failure (lostfound.tests.test_report_routes.TestReportRoutes.test_10_database_failure) ... ok
+test_11_missing_csrf_token (lostfound.tests.test_report_routes.TestReportRoutes.test_11_missing_csrf_token) ... ok
+test_12_incorrect_csrf_token (lostfound.tests.test_report_routes.TestReportRoutes.test_12_incorrect_csrf_token) ... ok
+test_13_missing_session_csrf_token (lostfound.tests.test_report_routes.TestReportRoutes.test_13_missing_session_csrf_token) ... ok
+test_14_nonstandard_date_format (lostfound.tests.test_report_routes.TestReportRoutes.test_14_nonstandard_date_format) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 0.314s
+Ran 35 tests in 0.620s
 
 OK

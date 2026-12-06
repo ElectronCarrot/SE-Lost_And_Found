@@ -1,3 +1,4 @@
+
 # P3 - Section 4: Testing and Quality Evidence
 # Muneer Bradost - Team 5
 # Lost item report HTTP integration tests
@@ -12,7 +13,7 @@ from pathlib import Path
 from datetime import date, timedelta
 from types import ModuleType
 from unittest.mock import patch
-from flask import Flask
+from flask import Flask, Blueprint
 
 from lostfound.routes.reports import reports_bp
 
@@ -56,6 +57,15 @@ class TestReportRoutes(unittest.TestCase):
         self.app.testing = True
         self.app.register_blueprint(reports_bp)
 
+        # Register a substitute login endpoint for isolated testing.
+        auth_bp = Blueprint("auth", __name__)
+
+        @auth_bp.route("/login")
+        def login():
+            return "Test login page"
+
+        self.app.register_blueprint(auth_bp)
+
         self.client = self.app.test_client()
 
         self.valid_data = {
@@ -74,6 +84,15 @@ class TestReportRoutes(unittest.TestCase):
         with self.client.session_transaction() as session:
             session["net_id"] = "student1"
             session["role"] = "STUDENT"
+
+        # Obtain a valid CSRF token from the report route.
+        response = self.client.get("/report-lost-item")
+        self.assertEqual(response.status_code, 200)
+
+        with self.client.session_transaction() as session:
+            self.valid_data["csrf_token"] = session[
+                "report_csrf_token"
+            ]
 
     def report_count(self):
         conn = self.get_db_connection()
@@ -122,6 +141,9 @@ class TestReportRoutes(unittest.TestCase):
         self.assertIn(b"Report a Lost Item", response.data)
         self.assertIn(b"Submit Report", response.data)
 
+        with self.client.session_transaction() as session:
+            self.assertTrue(session.get("report_csrf_token"))
+
     def test_04_valid_submission(self):
         self.login()
 
@@ -154,6 +176,16 @@ class TestReportRoutes(unittest.TestCase):
         )
 
         self.assertEqual(self.report_count(), 1)
+
+        with self.client.session_transaction() as session:
+            messages = [
+                message for category, message
+                in session.get("_flashes", [])
+            ]
+            self.assertIn(
+                "Lost item report submitted successfully.",
+                messages
+            )
 
     def test_05_empty_item_name(self):
         self.check_invalid(
@@ -206,5 +238,64 @@ class TestReportRoutes(unittest.TestCase):
             response.data
         )
         self.assertEqual(self.report_count(), 0)
+
+    def test_11_missing_csrf_token(self):
+        self.login()
+
+        data = self.valid_data.copy()
+        data.pop("csrf_token")
+
+        response = self.client.post(
+            "/report-lost-item", data=data
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(
+            b"Invalid form submission. Please try again.",
+            response.data
+        )
+        self.assertEqual(self.report_count(), 0)
+
+    def test_12_incorrect_csrf_token(self):
+        self.login()
+
+        data = self.valid_data.copy()
+        data["csrf_token"] = "incorrect-token"
+
+        response = self.client.post(
+            "/report-lost-item", data=data
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(
+            b"Invalid form submission. Please try again.",
+            response.data
+        )
+        self.assertEqual(self.report_count(), 0)
+
+    def test_13_missing_session_csrf_token(self):
+        self.login()
+
+        with self.client.session_transaction() as session:
+            session.pop("report_csrf_token", None)
+
+        response = self.client.post(
+            "/report-lost-item", data=self.valid_data
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(
+            b"Invalid form submission. Please try again.",
+            response.data
+        )
+        self.assertEqual(self.report_count(), 0)
+
+    def test_14_nonstandard_date_format(self):
+        self.check_invalid(
+            "date_lost", "20260101",
+            "Invalid date format."
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
