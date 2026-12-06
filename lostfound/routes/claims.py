@@ -1,1 +1,70 @@
+from flask import Blueprint, flash, redirect, render_template, url_for
 
+from db import get_db_connection
+
+
+claims_bp = Blueprint("claims", __name__)
+
+
+def get_pending_claims():
+    """Return pending claims with the item and claimant names."""
+    conn = get_db_connection()
+    try:
+        return conn.execute(
+            """
+            SELECT
+                Claim.item_id,
+                Claim.net_id,
+                Items.name AS item_name,
+                Users.name AS claimant_name,
+                '' AS submitted_at,
+                Claim.status
+            FROM Claim
+            JOIN Items ON Items.item_id = Claim.item_id
+            JOIN Users ON Users.net_id = Claim.net_id
+            WHERE Claim.status = ?
+            ORDER BY Items.name, Users.name
+            """,
+            ("PENDING",),
+        ).fetchall()
+    finally:
+        conn.close()
+
+
+@claims_bp.get("/claims")
+def review_claims():
+    """Display all claims that are waiting for employee review."""
+    return render_template("claims.html", claims=get_pending_claims())
+
+
+def _update_claim_status(item_id, net_id, status):
+    conn = get_db_connection()
+    try:
+        cursor = conn.execute(
+            """
+            UPDATE Claim
+            SET status = ?
+            WHERE item_id = ? AND net_id = ? AND status = ?
+            """,
+            (status, item_id, net_id, "PENDING"),
+        )
+        conn.commit()
+        return cursor.rowcount
+    finally:
+        conn.close()
+
+
+@claims_bp.post("/claims/<int:item_id>/<net_id>/approve")
+def approve_claim(item_id, net_id):
+    """Approve a pending claim."""
+    updated = _update_claim_status(item_id, net_id, "APPROVED")
+    flash("Claim approved." if updated else "Pending claim not found.")
+    return redirect(url_for("claims.review_claims"))
+
+
+@claims_bp.post("/claims/<int:item_id>/<net_id>/deny")
+def deny_claim(item_id, net_id):
+    """Deny a pending claim."""
+    updated = _update_claim_status(item_id, net_id, "DENIED")
+    flash("Claim denied." if updated else "Pending claim not found.")
+    return redirect(url_for("claims.review_claims"))
