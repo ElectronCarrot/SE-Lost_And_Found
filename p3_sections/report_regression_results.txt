@@ -28,8 +28,9 @@ test_06_missing_category (lostfound.tests.test_report_routes.TestReportRoutes.te
 test_07_missing_date (lostfound.tests.test_report_routes.TestReportRoutes.test_07_missing_date) ... ok
 test_08_invalid_date (lostfound.tests.test_report_routes.TestReportRoutes.test_08_invalid_date) ... ok
 test_09_future_date (lostfound.tests.test_report_routes.TestReportRoutes.test_09_future_date) ... ok
+test_10_database_failure (lostfound.tests.test_report_routes.TestReportRoutes.test_10_database_failure) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.316s
+Ran 31 tests in 0.314s
 
 OK

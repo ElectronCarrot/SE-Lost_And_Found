@@ -186,6 +186,25 @@ class TestReportRoutes(unittest.TestCase):
             "Date lost cannot be in the future."
         )
 
+    def test_10_database_failure(self):
+        self.login()
 
+        with patch(
+            "lostfound.routes.reports.create_report",
+            side_effect=sqlite3.OperationalError(
+                "Simulated database failure"
+            )
+        ):
+            response = self.client.post(
+                "/report-lost-item",
+                data=self.valid_data
+            )
+
+        self.assertEqual(response.status_code, 500)
+        self.assertIn(
+            b"Unable to save the report.",
+            response.data
+        )
+        self.assertEqual(self.report_count(), 0)
 if __name__ == "__main__":
     unittest.main()
