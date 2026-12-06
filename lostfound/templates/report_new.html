@@ -1,2 +1,17 @@
 <!--form for a student/faculty to submit a lost item report -->
 <!--name, item des -->
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Report a Lost Item</h2>
+
+<form action="/report-lost-item" method="post">
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="description">Item Description:</label><br>
+    <textarea id="description" name="description" rows="5" required></textarea><br><br>
+
+    <input type="submit" value="Submit Report">
+</form>
+{% endblock %}
