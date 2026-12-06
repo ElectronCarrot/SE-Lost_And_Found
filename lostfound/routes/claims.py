@@ -5,7 +5,7 @@ from flask import Blueprint, flash, redirect, render_template, session, url_for
 from db import get_db_connection
 
 
-claims = Blueprint("claims", __name__)
+claims_bp = Blueprint("claims", __name__)
 
 
 def employee_required(view):
