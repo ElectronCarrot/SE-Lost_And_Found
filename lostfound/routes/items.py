@@ -1,4 +1,4 @@
-# Developed with AI assistance
+
 # this is the search page for found items
 
 from datetime import datetime
