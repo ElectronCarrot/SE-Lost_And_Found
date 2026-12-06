@@ -37,7 +37,7 @@ def logout():
 # Report Lost Item
 @app.route("/report", methods=["GET", "POST"])
 def report():
-    return render_template("report.html")
+    return render_template("report_new.html")
 
 
 # Register Found Item (Employees)
