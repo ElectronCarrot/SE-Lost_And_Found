@@ -1,0 +1,15 @@
+test_01_valid_student (test_database.TestDatabase.test_01_valid_student) ... ok
+test_02_valid_employee (test_database.TestDatabase.test_02_valid_employee) ... ok
+test_03_invalid_role (test_database.TestDatabase.test_03_invalid_role) ... ok
+test_04_duplicate_user (test_database.TestDatabase.test_04_duplicate_user) ... ok
+test_05_missing_item_name (test_database.TestDatabase.test_05_missing_item_name) ... ok
+test_06_valid_report (test_database.TestDatabase.test_06_valid_report) ... ok
+test_07_default_report_status (test_database.TestDatabase.test_07_default_report_status) ... ok
+test_08_duplicate_claim (test_database.TestDatabase.test_08_duplicate_claim) ... ok
+test_09_invalid_claim_item (test_database.TestDatabase.test_09_invalid_claim_item) ... ok
+test_10_invalid_report_user (test_database.TestDatabase.test_10_invalid_report_user) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK
