@@ -1,3 +1,4 @@
+
 # P3 - Section 4: Testing and Quality Evidence
 # Muneer Bradost - Team 5
 # Lost item report HTTP integration tests
@@ -54,6 +55,14 @@ class TestReportRoutes(unittest.TestCase):
 
         self.app.secret_key = "test-secret-key"
         self.app.testing = True
+
+        # Provide the login endpoint used by reports.py
+        self.app.add_url_rule(
+            "/login",
+            endpoint="auth.login",
+            view_func=lambda: "Login"
+        )
+
         self.app.register_blueprint(reports_bp)
 
         self.client = self.app.test_client()
@@ -75,6 +84,13 @@ class TestReportRoutes(unittest.TestCase):
             session["net_id"] = "student1"
             session["role"] = "STUDENT"
 
+    def get_csrf_token(self):
+        response = self.client.get("/report-lost-item")
+        self.assertEqual(response.status_code, 200)
+
+        with self.client.session_transaction() as session:
+            return session["report_csrf_token"]
+
     def report_count(self):
         conn = self.get_db_connection()
         try:
@@ -86,9 +102,11 @@ class TestReportRoutes(unittest.TestCase):
 
     def check_invalid(self, field, value, message):
         self.login()
+        csrf_token = self.get_csrf_token()
 
         data = self.valid_data.copy()
         data[field] = value
+        data["csrf_token"] = csrf_token
 
         response = self.client.post(
             "/report-lost-item", data=data
@@ -124,9 +142,13 @@ class TestReportRoutes(unittest.TestCase):
 
     def test_04_valid_submission(self):
         self.login()
+        csrf_token = self.get_csrf_token()
+
+        data = self.valid_data.copy()
+        data["csrf_token"] = csrf_token
 
         response = self.client.post(
-            "/report-lost-item", data=self.valid_data
+            "/report-lost-item", data=data
         )
 
         self.assertEqual(response.status_code, 302)
@@ -185,6 +207,29 @@ class TestReportRoutes(unittest.TestCase):
             "date_lost", tomorrow,
             "Date lost cannot be in the future."
         )
+
+    def test_10_missing_csrf_token(self):
+        self.login()
+
+        response = self.client.post(
+            "/report-lost-item", data=self.valid_data
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.report_count(), 0)
+
+    def test_11_invalid_csrf_token(self):
+        self.login()
+
+        data = self.valid_data.copy()
+        data["csrf_token"] = "invalid-token"
+
+        response = self.client.post(
+            "/report-lost-item", data=data
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.report_count(), 0)
 
 
 if __name__ == "__main__":
