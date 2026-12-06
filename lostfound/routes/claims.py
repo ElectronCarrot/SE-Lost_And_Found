@@ -1,9 +1,23 @@
-from flask import Blueprint, flash, redirect, render_template, url_for
+from functools import wraps
+
+from flask import Blueprint, flash, redirect, render_template, session, url_for
 
 from db import get_db_connection
 
 
-claims_bp = Blueprint("claims", __name__)
+claims = Blueprint("claims", __name__)
+
+
+def employee_required(view):
+    """Allow only signed-in employees to access a claim route."""
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if session.get("role") != "EMPLOYEE":
+            flash("Employee access is required.")
+            return redirect(url_for("denied"))
+        return view(*args, **kwargs)
+
+    return wrapped_view
 
 
 def get_pending_claims():
@@ -31,7 +45,8 @@ def get_pending_claims():
         conn.close()
 
 
-@claims_bp.get("/claims")
+@claims.route("/claims")
+@employee_required
 def review_claims():
     """Display all claims that are waiting for employee review."""
     return render_template("claims.html", claims=get_pending_claims())
@@ -54,7 +69,8 @@ def _update_claim_status(item_id, net_id, status):
         conn.close()
 
 
-@claims_bp.post("/claims/<int:item_id>/<net_id>/approve")
+@claims.route("/claims/<int:item_id>/<net_id>/approve", methods=["POST"])
+@employee_required
 def approve_claim(item_id, net_id):
     """Approve a pending claim."""
     updated = _update_claim_status(item_id, net_id, "APPROVED")
@@ -62,7 +78,8 @@ def approve_claim(item_id, net_id):
     return redirect(url_for("claims.review_claims"))
 
 
-@claims_bp.post("/claims/<int:item_id>/<net_id>/deny")
+@claims.route("/claims/<int:item_id>/<net_id>/deny", methods=["POST"])
+@employee_required
 def deny_claim(item_id, net_id):
     """Deny a pending claim."""
     updated = _update_claim_status(item_id, net_id, "DENIED")
