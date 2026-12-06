@@ -1,0 +1,26 @@
+test_01_valid_student (lostfound.tests.test_database.TestDatabase.test_01_valid_student) ... ok
+test_02_valid_employee (lostfound.tests.test_database.TestDatabase.test_02_valid_employee) ... ok
+test_03_invalid_role (lostfound.tests.test_database.TestDatabase.test_03_invalid_role) ... ok
+test_04_duplicate_user (lostfound.tests.test_database.TestDatabase.test_04_duplicate_user) ... ok
+test_05_missing_item_name (lostfound.tests.test_database.TestDatabase.test_05_missing_item_name) ... ok
+test_06_valid_report (lostfound.tests.test_database.TestDatabase.test_06_valid_report) ... ok
+test_07_default_report_status (lostfound.tests.test_database.TestDatabase.test_07_default_report_status) ... ok
+test_08_duplicate_claim (lostfound.tests.test_database.TestDatabase.test_08_duplicate_claim) ... ok
+test_09_invalid_claim_item (lostfound.tests.test_database.TestDatabase.test_09_invalid_claim_item) ... ok
+test_10_invalid_report_user (lostfound.tests.test_database.TestDatabase.test_10_invalid_report_user) ... ok
+test_empty_item_name (lostfound.tests.test_reports.TestReports.test_empty_item_name) ... ok
+test_future_date (lostfound.tests.test_reports.TestReports.test_future_date) ... ok
+test_invalid_date (lostfound.tests.test_reports.TestReports.test_invalid_date) ... ok
+test_missing_category (lostfound.tests.test_reports.TestReports.test_missing_category) ... ok
+test_missing_date (lostfound.tests.test_reports.TestReports.test_missing_date) ... ok
+test_missing_net_id (lostfound.tests.test_reports.TestReports.test_missing_net_id) ... ok
+test_optional_description (lostfound.tests.test_reports.TestReports.test_optional_description) ... ok
+test_past_date (lostfound.tests.test_reports.TestReports.test_past_date) ... ok
+test_unknown_user (lostfound.tests.test_reports.TestReports.test_unknown_user) ... ok
+test_valid_report (lostfound.tests.test_reports.TestReports.test_valid_report) ... ok
+test_whitespace_item_name (lostfound.tests.test_reports.TestReports.test_whitespace_item_name) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.017s
+
+OK
