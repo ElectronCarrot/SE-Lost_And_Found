@@ -1,0 +1,10 @@
+45:        self.assertEqual(result[0], "STUDENT")
+54:        self.assertEqual(result[0], "EMPLOYEE")
+58:        with self.assertRaises(sqlite3.IntegrityError):
+64:        with self.assertRaises(sqlite3.IntegrityError):
+70:        with self.assertRaises(sqlite3.IntegrityError):
+90:        self.assertEqual(result[0], "Wallet")
+104:        self.assertEqual(result[0], "OPEN")
+115:        with self.assertRaises(sqlite3.IntegrityError):
+121:        with self.assertRaises(sqlite3.IntegrityError):
+130:        with self.assertRaises(sqlite3.IntegrityError):
