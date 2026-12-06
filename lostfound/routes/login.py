@@ -2,11 +2,10 @@
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from db import get_db_connection
 
-auth = Blueprint("auth", __name__)
+login_bp = Blueprint("auth", __name__)
 
-@auth.route("/login", methods=["GET", "POST"])
+@login_bp.route("/login", methods=["GET", "POST"])
 def login():
-    session.clear()
     if request.method == "POST":
         net_id = request.form["netId"].strip()
         password = request.form["password"]
@@ -21,7 +20,8 @@ def login():
         if user is None:
             flash("Invalid NetId or password.")
             return render_template("login.html")
-
+            
+        session.clear()
         session["net_id"] = user["net_id"]
         session["name"] = user["name"]
         session["role"] = user["role"]
@@ -29,7 +29,7 @@ def login():
 
     return render_template("login.html")
 
-@auth.route("/logout")
+@login_bp.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("auth.login"))
