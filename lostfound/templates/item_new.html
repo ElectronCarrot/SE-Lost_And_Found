@@ -3,7 +3,8 @@
 {% block content %}
 <h1>Register found item</h1>
 {% set fields = values | default({}) %}
-<form method="post" action="{{ url_for('item_new') }}">
+<form method="post" action="{{ url_for('.item_new') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <p>
     <label for="name">Item name</label><br>
     <input type="text" id="name" name="name" value="{{ fields.get('name', '') }}" required>

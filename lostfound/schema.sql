@@ -12,6 +12,7 @@ CREATE TABLE Items (
     category TEXT NOT NULL,
     description TEXT,
     date_found DATE NOT NULL,
+    found_location TEXT,
     image_path TEXT,
     registered_by TEXT NOT NULL,
     FOREIGN KEY (registered_by) REFERENCES Users(net_id)
