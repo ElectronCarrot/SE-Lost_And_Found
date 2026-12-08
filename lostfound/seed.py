@@ -27,7 +27,7 @@ def seed_database():
          "Black backpack with a laptop compartment",
          "2026-11-20", None, "JSS456789"),
 
-        (2, "Water Bottle", "Accessories",
+        (2, "Water Bottle", "Miscellaneous",
          "Blue stainless steel water bottle",
          "2026-11-22", None, "CAD567890"),
 
@@ -35,7 +35,7 @@ def seed_database():
          "TI-84 graphing calculator",
          "2026-11-25", None, "JSS456789"),
 
-        (4, "Student ID Holder", "Accessories",
+        (4, "Student ID Holder", "Miscellaneous",
          "Clear plastic ID holder with a lanyard",
          "2026-11-28", None, "CAD567890")
     ]
