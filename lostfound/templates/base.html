@@ -21,12 +21,12 @@
       {% if user %}
         <a href="{{ url_for('items.items') }}">Search items</a>
         {% if user['role'] == 'EMPLOYEE' %}
-          <a href="{{ url_for('claims') }}">Review claims</a>
-          <a href="{{ url_for('item_new') }}">Register item</a>
+          <a href="{{ url_for('claims.claims') }}">Review claims</a>
+          <a href="{{ url_for('item_registration.item_new') }}">Register item</a>
         {% else %}
-          <a href="{{ url_for('report_new') }}">Report lost item</a>
+          <a href="{{ url_for('reports.report_lost_item') }}">Report lost item</a>
         {% endif %}
-        <span class="right">{{ user['name'] }} ({{ user['role'] }}) <a href="{{ url_for('logout') }}">Log out</a></span>
+        <span class="right">{{ user['name'] }} ({{ user['role'] }}) <a href="{{ url_for('auth.logout') }}">Log out</a></span>
       {% endif %}
     </nav>
     {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
