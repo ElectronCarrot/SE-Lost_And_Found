@@ -113,3 +113,31 @@ def items():
         filters=filters,
         categories=CATEGORIES,
     )
+
+
+@items_bp.route("/items/<int:item_id>")
+def item_detail(item_id):
+    conn = get_db_connection()
+
+    try:
+        item = conn.execute(
+            """
+            SELECT
+                item_id,
+                name,
+                category,
+                description,
+                date_found,
+                image_path
+            FROM Items
+            WHERE item_id = ?
+            """,
+            (item_id,)
+        ).fetchone()
+    finally:
+        conn.close()
+
+    if item is None:
+        return "Item not found", 404
+
+    return render_template("item_detail.html", item=item)
