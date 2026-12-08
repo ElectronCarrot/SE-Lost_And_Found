@@ -16,6 +16,7 @@ from unittest.mock import patch
 from flask import Flask, Blueprint
 
 from lostfound.routes.reports import reports_bp
+from lostfound.routes.items import items_bp
 
 
 class TestReportRoutes(unittest.TestCase):
@@ -56,6 +57,7 @@ class TestReportRoutes(unittest.TestCase):
         self.app.secret_key = "test-secret-key"
         self.app.testing = True
         self.app.register_blueprint(reports_bp)
+        self.app.register_blueprint(items_bp)
 
         # Register a substitute login endpoint for isolated testing.
         auth_bp = Blueprint("auth", __name__)
