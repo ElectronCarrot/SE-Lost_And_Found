@@ -52,7 +52,7 @@ def seed_database():
         ("AMM123456", "Laptop Charger", "Electronics",
          "Black Dell laptop charger", "2026-11-19", "OPEN"),
 
-        ("JWW234567", "Notebook", "School Supplies",
+        ("JWW234567", "Notebook", "Miscellaneous",
          "Blue notebook with handwritten notes", "2026-11-23", "OPEN"),
 
         ("TBR345678", "AirPods Case", "Electronics",
