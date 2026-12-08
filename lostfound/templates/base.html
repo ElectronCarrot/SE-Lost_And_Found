@@ -21,7 +21,7 @@
       {% if user %}
         <a href="{{ url_for('items.items') }}">Search items</a>
         {% if user['role'] == 'EMPLOYEE' %}
-          <a href="{{ url_for('claims.claims') }}">Review claims</a>
+          <a href="{{ url_for('claims.review_claims') }}">Review claims</a>
           <a href="{{ url_for('item_registration.item_new') }}">Register item</a>
         {% else %}
           <a href="{{ url_for('reports.report_lost_item') }}">Report lost item</a>
