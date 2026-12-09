@@ -66,6 +66,10 @@ class TestReportRoutes(unittest.TestCase):
         def login():
             return "Test login page"
 
+        @auth_bp.route("/logout")
+        def logout():
+            return "Test logout page"
+
         self.app.register_blueprint(auth_bp)
 
         self.client = self.app.test_client()
