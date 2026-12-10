@@ -29,7 +29,10 @@ def create_report(conn, net_id, item_name, category,
     if not item_name or not item_name.strip():
         raise ValueError("Item name is required.")
       
-    if not category or category.strip() not in CATEGORIES:
+    if not category or not category.strip():
+        raise ValueError("Category is required.")
+
+    if category.strip() not in CATEGORIES:
         raise ValueError("Select a valid category.")
 
     if not date_lost:
