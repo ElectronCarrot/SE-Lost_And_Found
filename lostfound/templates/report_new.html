@@ -14,7 +14,10 @@
     <select id="category" name="category" required>
         <option value="">Select a category</option>
         {% for category in categories %}
-            <option value="{{ category }}">{{ category }}</option>
+            <option value="{{ category }}"
+                {% if request.form.get('category', '') == category %}selected{% endif %}>
+                {{ category }}    
+            </option>
         {% endfor %}
     </select>
     <br><br>
