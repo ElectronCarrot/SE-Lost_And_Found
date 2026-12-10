@@ -11,8 +11,14 @@
     <input type="text" id="name" name="name" required><br><br>
 
     <label for="category">Category:</label><br>
-    <input type="text" id="category" name="category" required><br><br>
-
+    <select id="category" name="category" required>
+        <option value="">Select a category</option>
+        {% for category in categories %}
+            <option value="{{ category }}">{{ category }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+    
     <label for="description">Item Description:</label><br>
     <textarea id="description" name="description" rows="5"></textarea><br><br>
 
