@@ -10,7 +10,11 @@
     <label>Category
       <select name="category">
         <option value="">Any</option>
-        {% for c in categories %}<option {% if c == filters.category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        {% for c in categories %}
+          <option value="{{ c }}" {% if c == filters.category %}selected{% endif %}>
+            {{ c }}
+          </option>
+        {% endfor %}
       </select>
     </label>
   </p>
