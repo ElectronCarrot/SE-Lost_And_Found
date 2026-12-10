@@ -25,7 +25,7 @@ def login():
         session["net_id"] = user["net_id"]
         session["name"] = user["name"]
         session["role"] = user["role"]
-        return redirect(url_for("items"))
+        return redirect(url_for("items.items"))
 
     return render_template("login.html")
 

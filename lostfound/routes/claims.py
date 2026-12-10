@@ -45,7 +45,7 @@ def get_pending_claims():
         conn.close()
 
 
-@claims.route("/claims")
+@claims_bp.route("/claims")
 @employee_required
 def review_claims():
     """Display all claims that are waiting for employee review."""
@@ -69,7 +69,7 @@ def _update_claim_status(item_id, net_id, status):
         conn.close()
 
 
-@claims.route("/claims/<int:item_id>/<net_id>/approve", methods=["POST"])
+@claims_bp.route("/claims/<int:item_id>/<net_id>/approve", methods=["POST"])
 @employee_required
 def approve_claim(item_id, net_id):
     """Approve a pending claim."""
@@ -78,7 +78,7 @@ def approve_claim(item_id, net_id):
     return redirect(url_for("claims.review_claims"))
 
 
-@claims.route("/claims/<int:item_id>/<net_id>/deny", methods=["POST"])
+@claims_bp.route("/claims/<int:item_id>/<net_id>/deny", methods=["POST"])
 @employee_required
 def deny_claim(item_id, net_id):
     """Deny a pending claim."""

@@ -22,8 +22,13 @@
           <td>{{ claim['submitted_at'] }}</td>
           <td>{{ claim['status'] }}</td>
           <td>
-            <button type="button">Approve</button>
-            <button type="button">Deny</button>
+            <form method="POST" action="{{ url_for('claims.approve_claim', item_id=claim['item_id'], net_id=claim['net_id']) }}">
+              <button type="submit">Approve</button>
+            </form>
+
+            <form method="POST" action="{{ url_for('claims.deny_claim', item_id=claim['item_id'], net_id=claim['net_id']) }}">
+              <button type="submit">Deny</button>
+            </form>
           </td>
         </tr>
       {% else %}

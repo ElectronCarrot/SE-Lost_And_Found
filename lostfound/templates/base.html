@@ -18,15 +18,19 @@
   <body>
     <nav>
       <strong>UTD Lost and Found</strong>
-      {% if user %}
+      {% if session.get('net_id') %}
         <a href="{{ url_for('items.items') }}">Search items</a>
-        {% if user['role'] == 'EMPLOYEE' %}
-          <a href="{{ url_for('claims') }}">Review claims</a>
-          <a href="{{ url_for('item_new') }}">Register item</a>
+        {% if session.get('role') == 'EMPLOYEE' %}
+          <a href="{{ url_for('claims.review_claims') }}">Review claims</a>
+          <a href="{{ url_for('item_registration.item_new') }}">Register item</a>
         {% else %}
-          <a href="{{ url_for('report_new') }}">Report lost item</a>
+          <a href="{{ url_for('reports.report_lost_item') }}">Report lost item</a>
         {% endif %}
-        <span class="right">{{ user['name'] }} ({{ user['role'] }}) <a href="{{ url_for('logout') }}">Log out</a></span>
+        <span class="right">
+          {{ session.get('name') }} ({{ session.get('role') }}) <a href="{{ url_for('auth.logout') }}">Log out</a>
+        </span>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
       {% endif %}
     </nav>
     {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}

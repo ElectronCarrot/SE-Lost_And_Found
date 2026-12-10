@@ -32,7 +32,7 @@
     <td>{{ i['category'] }}</td>
     <td>{{ i['description'] }}</td>
     <td>{{ i['date_found'] }}</td>
-    <td><a href="{{ url_for('item_detail', item_id=i['id']) }}">Details</a></td>
+    <td><a href="{{ url_for('items.item_detail', item_id=i['id']) }}">Details</a></td>
   </tr>
   {% endfor %}
 </table>
