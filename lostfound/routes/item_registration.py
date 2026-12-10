@@ -16,6 +16,15 @@ item_registration_bp = Blueprint("item_registration", __name__)
 CSRF_KEY = "item_registration_csrf"
 FIELDS = ("name", "category", "description", "found_location", "found_date")
 
+CATEGORIES = [
+    "Clothes",
+    "Bags",
+    "Electronics",
+    "Jewelry",
+    "Wallets",
+    "Miscellaneous",
+]
+
 
 @item_registration_bp.route("/items/new", methods=["GET", "POST"])
 def item_new():
@@ -36,8 +45,13 @@ def item_new():
         if request.method != "POST":
             if CSRF_KEY not in session:
                 session[CSRF_KEY] = token_urlsafe()
-            return render_template("item_new.html", user=user, csrf_token=session[CSRF_KEY])
-
+            return render_template(
+                "item_new.html",
+                user=user,
+                csrf_token=session[CSRF_KEY],
+                categories=CATEGORIES,
+            )
+            
         token = session.get(CSRF_KEY)
         submitted_token = request.form.get("csrf_token", "")
         if not token or not compare_digest(token.encode(), submitted_token.encode()):
@@ -48,7 +62,7 @@ def item_new():
         if error:
             flash(error)
             return render_template(
-                "item_new.html", user=user, values=values, csrf_token=token
+                "item_new.html", user=user, values=values, csrf_token=token, categories=CATEGORIES
             ), 400
 
         with connection:
