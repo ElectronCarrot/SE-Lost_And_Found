@@ -9,6 +9,15 @@ import sqlite3
 reports_bp = Blueprint("reports", __name__)
 CSRF_SESSION_KEY = "report_csrf_token"
 
+CATEGORIES = [
+    "Clothes",
+    "Bags",
+    "Electronics",
+    "Jewelry",
+    "Wallets",
+    "Miscellaneous",
+]
+
 
 def create_report(conn, net_id, item_name, category,
                   description, date_lost):
@@ -19,9 +28,9 @@ def create_report(conn, net_id, item_name, category,
 
     if not item_name or not item_name.strip():
         raise ValueError("Item name is required.")
-
-    if not category or not category.strip():
-        raise ValueError("Category is required.")
+      
+    if not category or category.strip() not in CATEGORIES:
+        raise ValueError("Select a valid category.")
 
     if not date_lost:
         raise ValueError("Date lost is required.")
@@ -73,7 +82,8 @@ def report_lost_item():
         session[CSRF_SESSION_KEY] = token_urlsafe(32)
         return render_template(
             "report_new.html",
-            csrf_token=session[CSRF_SESSION_KEY]
+            csrf_token=session[CSRF_SESSION_KEY],
+            categories=CATEGORIES
         )
 
     submitted_token = request.form.get("csrf_token", "")
@@ -85,7 +95,8 @@ def report_lost_item():
         flash("Invalid form submission. Please try again.")
         return render_template(
             "report_new.html",
-            csrf_token=session_token
+            csrf_token=session_token,
+            categories=CATEGORIES
         ), 400
 
     from db import get_db_connection
@@ -109,14 +120,16 @@ def report_lost_item():
         flash(str(error))
         return render_template(
             "report_new.html",
-            csrf_token=session_token
+            csrf_token=session_token,
+            categories=CATEGORIES
         ), 400
 
     except sqlite3.Error:
         flash("Unable to save the report.")
         return render_template(
             "report_new.html",
-            csrf_token=session_token
+            csrf_token=session_token,
+            categories=CATEGORIES
         ), 500
 
     finally:
