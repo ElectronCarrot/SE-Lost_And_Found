@@ -10,6 +10,12 @@
 
 <p><strong>Date Found:</strong> {{ item['date_found'] }}</p>
 
+{% if item['found_location'] %}
+    <p><strong>Found Location:</strong> {{ item['found_location'] }}</p>
+{% else %}
+    <p><strong>Found Location:</strong> Not provided</p>
+{% endif %}
+
 {% if item['image_path'] %}
     <img src="{{ item['image_path'] }}" alt="Image of {{ item['name'] }}" width="300">
 {% else %}
