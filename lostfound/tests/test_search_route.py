@@ -1,4 +1,4 @@
-# Developed with AI assistance
+
 # basic tests for the search page
 import sqlite3
 from pathlib import Path
