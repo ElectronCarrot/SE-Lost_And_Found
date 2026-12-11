@@ -1,4 +1,3 @@
-# Developed with AI assistance
 # quick speed check for search (QR-01: 95% of searches under 2 seconds)
 # run from the lostfound folder:  python perf/search_latency.py
 import random
