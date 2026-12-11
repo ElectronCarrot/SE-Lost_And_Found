@@ -22,6 +22,12 @@
     <p>No image available for this item.</p>
 {% endif %}
 
+{% if session.get('role') == 'STUDENT' %}
+    <form method="POST" action="{{ url_for('claims.submit_claim', item_id=item['item_id']) }}">
+        <button type="submit">Submit a Claim</button>
+    </form>
+{% endif %}
+
 <a href="{{ url_for('items.items') }}">Return to Items</a>
 
 {% endblock %}
