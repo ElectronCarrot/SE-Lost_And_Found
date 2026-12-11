@@ -1,6 +1,7 @@
 # Seed file: inserts sample data into the database
 
 from db import get_db_connection
+from werkzeug.security import generate_password_hash
 
 
 def seed_database():
@@ -8,11 +9,11 @@ def seed_database():
 
     # Sample users
     users = [
-        ("AMM123456", "password123", "Alex Morgan", "STUDENT"),
-        ("JWW234567", "password123", "Jamie Wilson", "STUDENT"),
-        ("TBR345678", "password123", "Taylor Brooks", "STUDENT"),
-        ("JSS456789", "password123", "Jordan Smith", "EMPLOYEE"),
-        ("CAD567890", "password123", "Casey Davis", "EMPLOYEE")
+        ("AMM123456", generate_password_hash("password123"), "Alex Morgan", "STUDENT"),
+        ("JWW234567", generate_password_hash("password123"), "Jamie Wilson", "STUDENT"),
+        ("TBR345678", generate_password_hash("password123"), "Taylor Brooks", "STUDENT"),
+        ("JSS456789", generate_password_hash("password123"), "Jordan Smith", "EMPLOYEE"),
+        ("CAD567890", generate_password_hash("password123"), "Casey Davis", "EMPLOYEE")
     ]
 
     conn.executemany("""
