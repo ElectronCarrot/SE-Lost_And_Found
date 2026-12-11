@@ -1,6 +1,7 @@
 
 from flask import Blueprint, render_template, request, redirect, url_for, session, flash
 from db import get_db_connection
+from werkzeug.security import check_password_hash
 
 login_bp = Blueprint("auth", __name__)
 
@@ -12,12 +13,12 @@ def login():
 
         conn = get_db_connection()
         user = conn.execute(
-            "SELECT * FROM Users WHERE net_id = ? AND password = ?",
-            (net_id, password)
+            "SELECT * FROM Users WHERE net_id = ?",
+            (net_id,)
         ).fetchone()
         conn.close()
 
-        if user is None:
+        if user is None or not check_password_hash(user["password"], password):
             flash("Invalid NetId or password.")
             return render_template("login.html")
             

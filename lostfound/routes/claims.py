@@ -52,6 +52,86 @@ def review_claims():
     return render_template("claims.html", claims=get_pending_claims())
 
 
+@claims_bp.route("/claims/<int:item_id>", methods=["POST"])
+def submit_claim(item_id):
+    """Allow a student to submit or resubmit a claim for an item."""
+
+    # Make sure the user is logged in as a student.
+    if session.get("role") != "STUDENT":
+        flash("You must be logged in as a student to submit a claim.")
+        return redirect(url_for("auth.login"))
+
+    net_id = session["net_id"]
+
+    conn = get_db_connection()
+
+    try:
+        # Check that the item exists.
+        item = conn.execute(
+            "SELECT item_id FROM Items WHERE item_id = ?",
+            (item_id,)
+        ).fetchone()
+
+        if item is None:
+            flash("Item not found.")
+            return redirect(url_for("items.items"))
+
+        # Check whether someone has already had a claim approved.
+        approved = conn.execute(
+            """
+            SELECT 1 FROM Claim
+            WHERE item_id = ? AND status = 'APPROVED'
+            """,
+            (item_id,)
+        ).fetchone()
+
+        if approved:
+            flash("This item has already been claimed.")
+            return redirect(url_for("items.item_detail", item_id=item_id))
+
+        # Check whether this student has already submitted a claim.
+        existing = conn.execute(
+            """
+            SELECT status FROM Claim
+            WHERE item_id = ? AND net_id = ?
+            """,
+            (item_id, net_id)
+        ).fetchone()
+
+        if existing is None:
+            # First claim for this student and item.
+            conn.execute(
+                """
+                INSERT INTO Claim (item_id, net_id, status)
+                VALUES (?, ?, 'PENDING')
+                """,
+                (item_id, net_id)
+            )
+            flash("Your claim has been submitted for review.")
+
+        elif existing["status"] == "DENIED":
+            # Allow the student to try again.
+            conn.execute(
+                """
+                UPDATE Claim
+                SET status = 'PENDING'
+                WHERE item_id = ? AND net_id = ?
+                """,
+                (item_id, net_id)
+            )
+            flash("Your claim has been resubmitted for review.")
+
+        else:
+            flash("You already have a claim for this item.")
+
+        conn.commit()
+
+    finally:
+        conn.close()
+
+    return redirect(url_for("items.item_detail", item_id=item_id))
+
+
 def _update_claim_status(item_id, net_id, status):
     conn = get_db_connection()
     try:

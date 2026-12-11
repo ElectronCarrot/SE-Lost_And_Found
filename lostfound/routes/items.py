@@ -128,6 +128,7 @@ def item_detail(item_id):
                 category,
                 description,
                 date_found,
+                found_location,
                 image_path
             FROM Items
             WHERE item_id = ?

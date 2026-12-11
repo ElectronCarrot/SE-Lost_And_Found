@@ -4,16 +4,28 @@
 
 <h1>{{ item['name'] }}</h1>
 
-<p><strong>Category:</strong> {{ item['category'] }}
+<p><strong>Category:</strong> {{ item['category'] }}</p>
 
 <p><strong>Description:</strong> {{ item['description'] }}</p>
 
 <p><strong>Date Found:</strong> {{ item['date_found'] }}</p>
 
+{% if item['found_location'] %}
+    <p><strong>Found Location:</strong> {{ item['found_location'] }}</p>
+{% else %}
+    <p><strong>Found Location:</strong> Not provided</p>
+{% endif %}
+
 {% if item['image_path'] %}
     <img src="{{ item['image_path'] }}" alt="Image of {{ item['name'] }}" width="300">
 {% else %}
     <p>No image available for this item.</p>
+{% endif %}
+
+{% if session.get('role') == 'STUDENT' %}
+    <form method="POST" action="{{ url_for('claims.submit_claim', item_id=item['item_id']) }}">
+        <button type="submit">Submit a Claim</button>
+    </form>
 {% endif %}
 
 <a href="{{ url_for('items.items') }}">Return to Items</a>
