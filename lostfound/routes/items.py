@@ -73,7 +73,7 @@ def items():
         # start with items that have not been claimed yet
         sql = (
             "SELECT i.item_id AS id, i.name, i.category, i.description, "
-            "i.date_found, i.image_path "
+            "i.date_found "
             "FROM Items i "
             "WHERE NOT EXISTS ("
             "SELECT 1 FROM Claim c "
@@ -128,8 +128,7 @@ def item_detail(item_id):
                 category,
                 description,
                 date_found,
-                found_location,
-                image_path
+                found_location
             FROM Items
             WHERE item_id = ?
             """,
