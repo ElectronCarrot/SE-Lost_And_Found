@@ -26,25 +26,25 @@ def seed_database():
     items = [
         (1, "Black Backpack", "Bags",
          "Black backpack with a laptop compartment",
-         "2026-11-20", None, "JSS456789"),
+         "2026-11-20", "JSS456789"),
 
         (2, "Water Bottle", "Miscellaneous",
          "Blue stainless steel water bottle",
-         "2026-11-22", None, "CAD567890"),
+         "2026-11-22", "CAD567890"),
 
         (3, "Calculator", "Electronics",
          "TI-84 graphing calculator",
-         "2026-11-25", None, "JSS456789"),
+         "2026-11-25", "JSS456789"),
 
         (4, "Student ID Holder", "Miscellaneous",
          "Clear plastic ID holder with a lanyard",
-         "2026-11-28", None, "CAD567890")
+         "2026-11-28", "CAD567890")
     ]
 
     conn.executemany("""
         INSERT OR IGNORE INTO Items
-        (item_id, name, category, description, date_found, image_path, registered_by)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        (item_id, name, category, description, date_found, registered_by)
+        VALUES (?, ?, ?, ?, ?, ?)
     """, items)
 
     
