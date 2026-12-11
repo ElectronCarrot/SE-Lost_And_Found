@@ -33,7 +33,7 @@ while n < 8000:
 # same kind of keyword search as items.py
 sql = (
     "SELECT i.item_id AS id, i.name, i.category, i.description, "
-    "i.date_found, i.image_path "
+    "i.date_found "
     "FROM Items i "
     "WHERE NOT EXISTS ("
     "SELECT 1 FROM Claim c "
