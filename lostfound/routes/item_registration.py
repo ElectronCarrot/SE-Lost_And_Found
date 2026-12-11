@@ -78,8 +78,10 @@ def item_new():
 
 
 def validate(values):
-    if not all(values.values()):
-        return "Complete all fields before registering the item."
+    required_fields = ("name", "category", "description", "found_date")
+    
+    if not all(values[field] for field in required_fields):
+        return "Complete required fields before registering the item."
 
     found_date = values["found_date"]
     try:
