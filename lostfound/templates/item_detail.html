@@ -16,12 +16,6 @@
     <p><strong>Found Location:</strong> Not provided</p>
 {% endif %}
 
-{% if item['image_path'] %}
-    <img src="{{ item['image_path'] }}" alt="Image of {{ item['name'] }}" width="300">
-{% else %}
-    <p>No image available for this item.</p>
-{% endif %}
-
 {% if session.get('role') == 'STUDENT' %}
     <form method="POST" action="{{ url_for('claims.submit_claim', item_id=item['item_id']) }}">
         <button type="submit">Submit a Claim</button>
